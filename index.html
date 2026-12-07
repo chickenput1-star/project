@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>까스까스돈까스 | 상품 소개</title>
+  <style>
+    :root {
+      --ink: #2e1f14;
+      --muted: #786252;
+      --accent: #b0611b;
+      --accent-dark: #874710;
+      --soft: #faf4eb;
+      --line: #eadcc9;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: var(--white); line-height: 1.75; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+
+    header { padding: 34px 0 26px; text-align: center; background: var(--soft); }
+    .eyebrow { font-size: 12px; letter-spacing: .23em; color: var(--accent); font-weight: bold; }
+    h1 { margin: 7px 0 5px; font-size: clamp(30px, 5vw, 46px); letter-spacing: -.05em; }
+    header p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    nav { position: sticky; top: 0; z-index: 20; background: rgba(255, 253, 249, .97); border-bottom: 1px solid var(--line); box-shadow: 0 3px 15px rgba(66, 38, 16, .07); }
+    nav .wrap { display: flex; justify-content: center; gap: clamp(5px, 3vw, 36px); }
+    nav a { padding: 17px 10px; font-size: 14px; font-weight: 700; border-bottom: 3px solid transparent; white-space: nowrap; transition: color .2s, border-color .2s; }
+    nav a:hover, nav a:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+
+    .hero { background: linear-gradient(115deg, #f6ead9, #fffaf2); padding: 65px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 55px; }
+    .hero h2 { font-size: clamp(32px, 4.5vw, 54px); letter-spacing: -.06em; line-height: 1.3; margin: 12px 0 22px; }
+    .hero p { color: #665141; max-width: 450px; }
+    .pill { display: inline-block; background: #f1dec4; color: #8c4b14; border-radius: 30px; padding: 6px 15px; font-size: 13px; font-weight: bold; }
+    .hero-picture { width: 100%; max-width: 400px; aspect-ratio: 3 / 4; margin: 0 auto; border-radius: 24px; overflow: hidden; box-shadow: 0 18px 38px rgba(66, 38, 16, .18); }
+    .btn { display: inline-block; margin-top: 18px; background: var(--accent); color: #fff; padding: 13px 25px; border-radius: 9px; font-weight: bold; transition: background .2s; }
+    .btn:hover { background: var(--accent-dark); }
+
+    section.content { padding: 82px 0; }
+    section.alt { background: var(--soft); }
+    .section-head { text-align: center; margin-bottom: 35px; }
+    .section-head h2 { margin: 7px 0; font-size: clamp(25px, 4vw, 34px); letter-spacing: -.04em; }
+    .section-head p { margin: 0; color: var(--muted); }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 29px 23px; box-shadow: 0 6px 18px rgba(66, 38, 16, .04); }
+    .feature .symbol { font-size: 29px; }
+    .feature h3 { margin: 10px 0 7px; font-size: 19px; }
+    .feature p { color: var(--muted); margin: 0; font-size: 14px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .gallery figure { margin: 0; border-radius: 17px; overflow: hidden; background: var(--white); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(66, 38, 16, .05); }
+    .gallery img { height: 320px; }
+    .gallery img.pos-bottom { object-position: center 78%; }
+    figcaption { padding: 14px 16px; color: var(--muted); font-size: 14px; font-weight: 600; }
+
+    .video-box { max-width: 850px; margin: auto; border-radius: 20px; overflow: hidden; background: #26180f; box-shadow: 0 12px 32px rgba(66, 38, 16, .2); }
+    .video-box iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .video-note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 16px; }
+    .video-note a { color: var(--accent); font-weight: 700; text-decoration: underline; }
+
+    .details { max-width: 850px; margin: auto; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--white); }
+    .details table { width: 100%; border-collapse: collapse; }
+    .details th, .details td { padding: 19px 22px; border-bottom: 1px solid var(--line); text-align: left; font-size: 15px; }
+    .details tr:last-child th, .details tr:last-child td { border-bottom: 0; }
+    .details th { background: #f5eadb; width: 30%; color: var(--ink); }
+    .details td { color: #594537; }
+
+    .closing { text-align: center; padding: 30px 0 0; }
+    footer { padding: 34px 20px; text-align: center; background: #2b1c12; color: #e8d8c5; font-size: 13px; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 28px, 1100px); }
+      nav .wrap { gap: 0; justify-content: space-between; }
+      nav a { font-size: 12px; padding: 14px 4px; }
+      .hero { padding: 40px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-picture { max-width: 320px; }
+      section.content { padding: 58px 0; }
+      .features, .gallery { grid-template-columns: 1fr; }
+      .gallery img { height: 340px; }
+      .details th, .details td { padding: 14px 12px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <!-- ① 웹페이지 제목 -->
+  <header id="top">
+    <div class="wrap">
+      <div class="eyebrow">ONE PIECE · ONE SAUCE</div>
+      <h1>까스까스돈까스</h1>
+      <p>겉은 바삭하고 속은 촉촉한 프리미엄 등심 돈가스의 정석</p>
+    </div>
+  </header>
+
+  <!-- ② 메뉴 -->
+  <nav aria-label="상품 소개 메뉴">
+    <div class="wrap">
+      <a href="#intro">상품 소개</a>
+      <a href="#images">상품 이미지</a>
+      <a href="#video">상품 소개 동영상</a>
+      <a href="#detail">상품 상세페이지</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">SIGNATURE · PREMIUM CUTLET</span>
+          <h2>한 입의 바삭함,<br>돈가스의 정석.</h2>
+          <p>두툼한 통등심에 황금빛 생빵가루를 입혀 바삭하게 튀겨냈습니다. 까스까스돈까스만의 깊은 특제 소스와 함께 완벽한 한 끼를 만나보세요.</p>
+          <a class="btn" href="#intro">상품 자세히 보기</a>
+        </div>
+        <div class="hero-picture">
+          <img src="광고 홍보 이미지.jpg" alt="까스까스돈까스 돈가스의 정석 홍보 포스터">
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ 상품 소개 -->
+    <section id="intro" class="content">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">01 · INTRODUCTION</div>
+          <h2>상품 소개</h2>
+          <p>까스까스돈까스만의 세 가지 특별함</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="symbol">🥩</div>
+            <h3>두툼한 프리미엄 통등심</h3>
+            <p>엄선한 국내산 돼지 등심을 두툼하게 썰어내어 씹을수록 가득 퍼지는 풍부한 육즙과 부드러운 식감을 자랑합니다.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol">✨</div>
+            <h3>황금빛 바삭한 튀김옷</h3>
+            <p>결이 살아있는 생빵가루를 사용해 마지막 한 조각까지 눅눅함 없이 가볍고 바삭한 식감을 유지합니다.</p>
+          </article>
+          <article class="feature">
+            <div class="symbol">🥣</div>
+            <h3>깊은 풍미의 특제 소스</h3>
+            <p>정성껏 숙성한 시그니처 소스가 돈까스의 고소함과 어우러져 과하지 않고 깊은 감칠맛을 완성합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ④ 상품 이미지 -->
+    <section id="images" class="content alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">02 · GALLERY</div>
+          <h2>상품 이미지</h2>
+          <p>눈으로 먼저 즐기는 까스까스돈까스</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img class="pos-bottom" src="Gemini_Generated_Image_7hg8257hg8257hg8.png" alt="갓 튀겨낸 까스까스돈까스 정면 이미지">
+            <figcaption>01. 갓 튀겨낸 프리미엄 등심 돈까스</figcaption>
+          </figure>
+          <figure>
+            <img src="Gemini_Generated_Image_m3a7inm3a7inm3a7.png" alt="두툼한 등심 단면과 바삭한 튀김옷 클로즈업">
+            <figcaption>02. 육즙 가득한 두툼한 등심 단면</figcaption>
+          </figure>
+          <figure>
+            <img src="Gemini_Generated_Image_80vi280vi280vi28.png" alt="밥, 샐러드, 특제소스, 반찬이 포함된 돈까스 한 상">
+            <figcaption>03. 샐러드와 특제소스를 곁들인 완벽한 한 상</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 상품 소개 동영상 -->
+    <section id="video" class="content">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">03 · VIDEO</div>
+          <h2>상품 소개 동영상</h2>
+          <p>영상으로 더 생생하게 만나보세요</p>
+        </div>
+        <div class="video-box">
+          <iframe
+            src="https://www.youtube.com/embed/6DRw829Iw48"
+            title="까스까스돈까스 상품 소개 동영상"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="video-note">영상이 재생되지 않을 경우 <a href="https://youtu.be/6DRw829Iw48" target="_blank" rel="noopener noreferrer">유튜브에서 직접 보기 ↗</a></p>
+      </div>
+    </section>
+
+    <!-- ⑥ 상품 상세정보 -->
+    <section id="detail" class="content alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">04 · PRODUCT DETAILS</div>
+          <h2>상품 상세페이지</h2>
+          <p>주문 전 알아두면 좋은 상품 정보</p>
+        </div>
+        <div class="details">
+          <table>
+            <tbody>
+              <tr><th scope="row">상품명</th><td>까스까스돈까스 (프리미엄 등심 돈까스 정식)</td></tr>
+              <tr><th scope="row">가격</th><td>11,900원</td></tr>
+              <tr><th scope="row">중량 / 구성</th><td>등심 돈까스(180g) · 공기밥 · 양배추 샐러드 · 특제 소스 · 단무지 · 깍두기</td></tr>
+              <tr><th scope="row">원재료</th><td>국내산 돼지 등심, 생빵가루, 자체 숙성 특제 소스, 고소한 참깨 드레싱</td></tr>
+              <tr><th scope="row">특징</th><td>두툼한 통등심 컷팅, 기름기를 빼주는 전용 채반 플레이팅, 겉바속촉 식감</td></tr>
+              <tr><th scope="row">섭취 시 주의</th><td>갓 튀겨내어 매우 뜨거우니 주의하세요. (알레르기 유발 물질: 돼지고기, 밀, 대두, 계란, 우유)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="closing"><a class="btn" href="#top">맨 위로 이동 ↑</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 까스까스돈까스 · 20261019 이동윤 · 소프트웨어융합콘텐츠제작</footer>
+</body>
+</html>
